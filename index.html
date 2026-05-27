@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lifeforce — Recommended Nav</title>
+  <style>
+    :root {
+      --offwhite:     #F4F4EA;
+      --darkbrown:    #26180F;
+      --warmbrown:    #3A2820;
+      --beige:        #E2DBCE;
+      --cream:        #E5DFD3;
+      --gold:         #FDD17C;
+      --darkbrown-65: rgba(38,24,15,0.65);
+      --darkbrown-40: rgba(38,24,15,0.4);
+      --darkbrown-12: rgba(38,24,15,0.12);
+      --hairline:     rgba(38,24,15,0.18);
+      --font-display: 'Bradford LL', 'Bradford', Georgia, 'Times New Roman', serif;
+      --font-body:    'Neue Haas Unica Pro', 'Neue Haas Unica', 'Helvetica Neue', Helvetica, system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      color: var(--darkbrown);
+      background: var(--offwhite);
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; margin: 0; padding: 0; }
+
+    /* Universal focus indicator — keyboard nav visibility (WCAG 2.4.7) */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--darkbrown);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .cta:focus-visible,
+    .drawer-cta:focus-visible {
+      outline-color: var(--darkbrown);
+      outline-offset: 4px;
+    }
+
+    /* -------- HEADER + NAV -------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--offwhite);
+      border-bottom: 1px solid var(--hairline);
+      transition: box-shadow 200ms ease-out;
+    }
+    body.scrolled .site-header {
+      box-shadow: 0 1px 0 rgba(38, 24, 15, 0.04), 0 6px 16px -10px rgba(38, 24, 15, 0.08);
+    }
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      padding: 0 32px;
+      height: 72px;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+    .brand {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.18em;
+      color: var(--darkbrown);
+      flex-shrink: 0;
+    }
+    .nav-items {
+      display: flex;
+      align-items: stretch;
+      gap: 36px;
+      flex: 1;
+    }
+    .nav-item { position: relative; }
+    .nav-item > a {
+      display: flex;
+      align-items: center;
+      height: 72px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--darkbrown);
+      letter-spacing: -0.005em;
+      transition: opacity 160ms ease-out;
+      white-space: nowrap;
+    }
+    .nav-item.has-meganav > a::after {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      border: 4px solid transparent;
+      border-top: 5px solid var(--darkbrown);
+      border-bottom: 0;
+      transform: translateY(2px);
+      opacity: 0.6;
+    }
+    .nav-item > a:hover,
+    .nav-item.active > a {
+      color: var(--warmbrown);
+    }
+    .nav-item.active > a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--darkbrown);
+    }
+
+    /* Right cluster */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .login {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--darkbrown);
+    }
+    .login:hover { opacity: 0.7; }
+    .cart {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid var(--darkbrown-40);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--darkbrown);
+      transition: border-color 160ms, color 160ms;
+    }
+    .cart:hover { border-color: var(--darkbrown); color: var(--darkbrown); }
+    .cart svg { display: block; opacity: 0.85; }
+    .cta {
+      background: var(--gold);
+      color: var(--darkbrown);
+      padding: 12px 22px;
+      border-radius: 9999px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      transition: transform 160ms ease-out, filter 160ms;
+    }
+    .cta:hover { filter: brightness(0.95); }
+
+    /* -------- MEGA-NAV -------- */
+    /* Scrim sits behind the mega-nav, dims the page underneath */
+    .meganav-scrim {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background: rgba(38, 24, 15, 0.18);
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 240ms;
+    }
+    .meganav-scrim.open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0s;
+    }
+    .meganav-wrapper {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--cream);
+      border-bottom: 1px solid var(--hairline);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition:
+        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s 240ms;
+    }
+    .meganav-wrapper.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition:
+        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s 0s;
+    }
+    .meganav {
+      display: none;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 56px 32px 64px;
+      grid-template-columns: 5fr 7fr;
+      gap: 80px;
+    }
+    .meganav.active { display: grid; }
+    .meganav-left {
+      max-width: 38ch;
+    }
+    .meganav-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--darkbrown-65);
+      margin: 0 0 18px;
+    }
+    .meganav-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 36px;
+      line-height: 1.08;
+      letter-spacing: -0.012em;
+      color: var(--darkbrown);
+      margin: 0 0 18px;
+    }
+    .meganav-desc {
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--darkbrown);
+      opacity: 0.78;
+      margin: 0 0 28px;
+    }
+    .meganav-cta {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--darkbrown);
+      border-bottom: 1px solid var(--darkbrown);
+      padding-bottom: 3px;
+      letter-spacing: 0.02em;
+      transition: opacity 160ms, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .meganav-cta:hover { opacity: 0.8; transform: translateX(3px); }
+
+    .meganav-right {
+      align-self: start;
+    }
+
+    /* Two right-side variants:
+       1) "Sub-items" grid (used by Longevity, Supplements)
+       2) "Included" list (used by Membership, TRT, Hormones, Weight Loss, How It Works)
+    */
+    .meganav-sub {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 48px;
+      row-gap: 0;
+    }
+    .meganav-sub-item {
+      display: block;
+      padding: 18px 0 18px;
+      border-top: 1px solid var(--hairline);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .meganav-sub-item:last-child,
+    .meganav-sub-item:nth-last-child(2) {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .meganav-sub-item .name {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 23px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--darkbrown);
+    }
+    .meganav-sub-item .blurb {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--darkbrown-65);
+      margin-top: 6px;
+    }
+    .meganav-sub-item:hover { transform: translateX(6px); }
+    .meganav-sub-item:hover .name { color: var(--warmbrown); }
+
+    /* Shop variant: Supplements column + Pharma/Peptides column */
+    .meganav.meganav-shop {
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+    }
+    .shop-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .shop-col .meganav-cta {
+      margin-top: auto;
+      align-self: flex-start;
+    }
+    .shop-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.012em;
+      color: var(--darkbrown);
+      margin: 0 0 18px;
+    }
+    .shop-list {
+      display: block;
+      margin: 0 0 28px;
+    }
+    .shop-list--two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 40px;
+      row-gap: 0;
+    }
+    .shop-row {
+      display: block;
+      padding: 14px 0;
+      border-top: 1px solid var(--hairline);
+      text-decoration: none;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .shop-list:not(.shop-list--two-col) .shop-row:last-child {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .shop-list--two-col .shop-row:nth-last-child(-n+2) {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .shop-row .name {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 20px;
+      line-height: 1.18;
+      letter-spacing: -0.005em;
+      color: var(--darkbrown);
+    }
+    .shop-row .blurb {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--darkbrown-65);
+      margin-top: 3px;
+    }
+    .shop-row:hover { transform: translateX(6px); }
+    .shop-row:hover .name { color: var(--warmbrown); }
+
+    .meganav-included {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      column-gap: 28px;
+      row-gap: 0;
+    }
+    .meganav-included-eyebrow {
+      grid-column: 1 / -1;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--darkbrown-65);
+      font-weight: 500;
+      margin: 4px 0 16px;
+    }
+    .inc-row {
+      display: contents;
+    }
+    .inc-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      color: var(--darkbrown);
+      opacity: 0.55;
+      padding: 14px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .inc-body {
+      padding: 14px 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .inc-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: -0.005em;
+      color: var(--darkbrown);
+    }
+    .inc-detail {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--darkbrown-65);
+      margin-top: 4px;
+    }
+    .inc-row:last-child .inc-num,
+    .inc-row:last-child .inc-body {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* -------- DEMO PAGE BELOW NAV (for context) -------- */
+    .demo {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 120px 32px 160px;
+    }
+    .demo-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--darkbrown-65);
+      margin: 0 0 32px;
+    }
+    .demo-h1 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(40px, 5.5vw, 84px);
+      line-height: 1.04;
+      letter-spacing: -0.018em;
+      color: var(--darkbrown);
+      margin: 0 0 36px;
+      max-width: 16ch;
+    }
+    .demo-sub {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--warmbrown);
+      max-width: 52ch;
+      margin: 0 0 56px;
+    }
+    .demo-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--darkbrown);
+      padding: 16px 32px;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+    }
+    .demo-foot {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--darkbrown-65);
+    }
+
+    /* -------- HAMBURGER (mobile only) -------- */
+    .hamburger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      margin-left: auto;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--darkbrown);
+      border-radius: 1px;
+      transition: transform 220ms ease-out, opacity 160ms;
+    }
+
+    /* -------- MOBILE DRAWER -------- */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background: var(--offwhite);
+      z-index: 1000;
+      transform: translateX(100%);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      -webkit-overflow-scrolling: touch;
+    }
+    body.drawer-open { overflow: hidden; }
+    body.drawer-open .mobile-drawer {
+      transform: translateX(0);
+    }
+    body.drawer-open .mobile-drawer { visibility: visible; }
+    .mobile-drawer[aria-hidden="true"] { visibility: hidden; }
+    body.drawer-open .mobile-drawer[aria-hidden="true"] { visibility: visible; }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--hairline);
+      flex-shrink: 0;
+      background: var(--offwhite);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .drawer-top .brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+    .drawer-top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-close {
+      background: transparent;
+      color: var(--darkbrown);
+      border: 1px solid var(--darkbrown-40);
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: -0.005em;
+      transition: border-color 160ms, color 160ms;
+    }
+    .drawer-close:hover,
+    .drawer-close:focus-visible {
+      border-color: var(--darkbrown);
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px 16px;
+      flex: 1;
+    }
+    .drawer-item,
+    .drawer-expand > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 30px;
+      line-height: 1.05;
+      letter-spacing: -0.012em;
+      color: var(--darkbrown);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      list-style: none;
+    }
+    .drawer-expand > summary::-webkit-details-marker { display: none; }
+    .drawer-expand[open] > summary .expand-icon {
+      transform: rotate(45deg);
+    }
+    .expand-icon {
+      color: var(--darkbrown);
+      opacity: 0.65;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-sub {
+      padding: 8px 0 24px 0;
+      animation: subFade 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes subFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .drawer-sub-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--darkbrown-65);
+      margin: 12px 0 8px;
+    }
+    .drawer-sub-eyebrow--later { margin-top: 32px; }
+    .sub-row {
+      display: block;
+      padding: 12px 0;
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .sub-row .name {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 22px;
+      line-height: 1.18;
+      letter-spacing: -0.005em;
+      color: var(--darkbrown);
+    }
+    .sub-row .blurb {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--darkbrown-65);
+      margin-top: 3px;
+    }
+    .drawer-cta-link {
+      display: inline-block;
+      margin: 14px 0 4px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--darkbrown);
+      border-bottom: 1px solid var(--darkbrown);
+      padding-bottom: 2px;
+      text-decoration: none;
+    }
+
+    .drawer-footer {
+      padding: 20px 20px 28px;
+      border-top: 1px solid var(--hairline);
+      background: var(--offwhite);
+      flex-shrink: 0;
+    }
+    .drawer-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: var(--darkbrown);
+      padding: 16px;
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 16px;
+      text-decoration: none;
+      letter-spacing: -0.005em;
+    }
+    .drawer-signin {
+      text-align: center;
+      margin: 14px 0 20px;
+      font-size: 14px;
+      color: var(--darkbrown-65);
+    }
+    .drawer-signin a {
+      color: var(--darkbrown);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .drawer-utility {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--darkbrown-65);
+    }
+    .drawer-utility a {
+      color: var(--darkbrown-65);
+      text-decoration: none;
+    }
+    .util-sep { opacity: 0.5; }
+    .drawer-colophon {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--darkbrown-65);
+      opacity: 0.6;
+    }
+
+    /* -------- BREAKPOINT: switch to mobile -------- */
+    @media (max-width: 980px) {
+      .primary-nav { gap: 0; height: 64px; padding: 0 20px; }
+      .nav-items { display: none; }
+      .nav-right { gap: 12px; margin-left: auto; }
+      .nav-right .login,
+      .nav-right .cta { display: none; }
+      .meganav-wrapper { display: none !important; }
+      .meganav-scrim { display: none !important; }
+      .hamburger { display: inline-flex; margin-left: 0; }
+
+      .demo { padding: 64px 20px 96px; }
+      .demo-eyebrow { margin-bottom: 20px; }
+      .demo-h1 { font-size: clamp(34px, 9vw, 44px); }
+      .demo-sub { font-size: 17px; }
+      .demo-foot { padding: 20px; flex-direction: column; gap: 8px; }
+    }
+    @media (min-width: 981px) {
+      .mobile-drawer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="/" class="brand" aria-label="Lifeforce">LIFEFORCE</a>
+      <ul class="nav-items">
+        <li class="nav-item" data-key="membership"><a href="/membership">Membership</a></li>
+        <li class="nav-item" data-key="trt"><a href="/trt-with-lifeforce">TRT</a></li>
+        <li class="nav-item" data-key="hrt"><a href="/hrt">HRT</a></li>
+        <li class="nav-item" data-key="weight-loss"><a href="/weight-loss">Weight Loss</a></li>
+        <li class="nav-item has-meganav" data-key="longevity"><a href="/longevity">Longevity</a></li>
+        <li class="nav-item has-meganav" data-key="prescriptions"><a href="/collections/pharmaceuticals">Prescriptions</a></li>
+        <li class="nav-item has-meganav" data-key="supplements"><a href="/collections/supplements">Supplements</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="/login" class="login">Login</a>
+        <a href="/cart" class="cart cart--empty" aria-label="Cart, 0 items">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8h14l-1.2 10.4a2 2 0 0 1-2 1.6H8.2a2 2 0 0 1-2-1.6L5 8z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+        </a>
+        <a href="/membership" class="cta">Become a Member</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="meganav-scrim" id="meganav-scrim" aria-hidden="true"></div>
+    <div class="meganav-wrapper" id="meganav-wrapper">
+      <!-- 5. LONGEVITY (mega) -->
+      <div class="meganav" data-key="longevity">
+        <div class="meganav-left">
+          <p class="meganav-eyebrow">Longevity</p>
+          <h3 class="meganav-title">Diagnose your biological age. Treat what we find.</h3>
+          <p class="meganav-desc">The Lifeforce longevity stack: advanced diagnostics, peptides, healthspan protocols. The frontier of what's possible when you're not just treating disease, but extending health.</p>
+          <a href="/longevity" class="meganav-cta">See the longevity program →</a>
+        </div>
+        <div class="meganav-right">
+          <div class="meganav-sub">
+            <a href="/what-we-test" class="meganav-sub-item">
+              <span class="name">What We Test</span>
+              <span class="blurb">40+ biomarkers across hormones, cardio, metabolic, inflammation.</span>
+            </a>
+            <a href="/lifescore" class="meganav-sub-item">
+              <span class="name">Lifescore</span>
+              <span class="blurb">Your composite metric. One number, trended over time.</span>
+            </a>
+            <a href="/peptides" class="meganav-sub-item">
+              <span class="name">Peptides</span>
+              <span class="blurb">Sermorelin, BPC-157, and other healthspan protocols.</span>
+            </a>
+            <a href="/advanced-panels" class="meganav-sub-item">
+              <span class="name">Advanced Panels</span>
+              <span class="blurb">Genetic, epigenetic, micronutrient, ApoB-E, and beyond.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. PRESCRIPTIONS (mega) -->
+      <div class="meganav" data-key="prescriptions">
+        <div class="meganav-left">
+          <p class="meganav-eyebrow">Prescriptions &amp; Peptides</p>
+          <h3 class="meganav-title">Doctor-prescribed, doctor-managed.</h3>
+          <p class="meganav-desc">Every molecule here is prescribed by a licensed physician after your panel. Never a checkout add-on. Shipped to your door and monitored over time.</p>
+          <a href="/collections/pharmaceuticals" class="meganav-cta">See all treatments →</a>
+        </div>
+        <div class="meganav-right">
+          <div class="meganav-sub">
+            <a href="/product/testosterone-injection" class="meganav-sub-item"><span class="name">Testosterone</span><span class="blurb">Doctor-prescribed TRT.</span></a>
+            <a href="/product/estradiol" class="meganav-sub-item"><span class="name">Estradiol</span><span class="blurb">Bioidentical HRT.</span></a>
+            <a href="/product/anastrozole" class="meganav-sub-item"><span class="name">Anastrozole</span><span class="blurb">Estrogen management for TRT.</span></a>
+            <a href="/product/sermorelin" class="meganav-sub-item"><span class="name">Sermorelin</span><span class="blurb">Growth-hormone peptide.</span></a>
+            <a href="/product/semaglutide" class="meganav-sub-item"><span class="name">Semaglutide</span><span class="blurb">GLP-1 weight loss.</span></a>
+            <a href="/product/tirzepatide" class="meganav-sub-item"><span class="name">Tirzepatide</span><span class="blurb">Dual-agonist GLP-1.</span></a>
+            <a href="/product/bpc-157" class="meganav-sub-item"><span class="name">BPC-157</span><span class="blurb">Healing &amp; recovery peptide.</span></a>
+            <a href="/product/tadalafil" class="meganav-sub-item"><span class="name">Tadalafil</span><span class="blurb">Sexual health.</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. SUPPLEMENTS (mega) -->
+      <div class="meganav" data-key="supplements">
+        <div class="meganav-left">
+          <p class="meganav-eyebrow">Supplements</p>
+          <h3 class="meganav-title">Science-backed. Third-party tested.</h3>
+          <p class="meganav-desc">Formulated by Lifeforce physicians to stack with the rest of your plan, not compete with it.</p>
+          <a href="/collections/supplements" class="meganav-cta">See all supplements →</a>
+        </div>
+        <div class="meganav-right">
+          <div class="meganav-sub">
+            <a href="/product/peak-nmn" class="meganav-sub-item"><span class="name">Peak NMN</span><span class="blurb">Cellular energy &amp; longevity.</span></a>
+            <a href="/product/dhea" class="meganav-sub-item"><span class="name">DHEA</span><span class="blurb">Hormone foundation.</span></a>
+            <a href="/product/methylation" class="meganav-sub-item"><span class="name">Peak Methylation</span><span class="blurb">Methylation pathway support.</span></a>
+            <a href="/product/peak-healthspan" class="meganav-sub-item"><span class="name">Peak Healthspan</span><span class="blurb">Comprehensive longevity stack.</span></a>
+            <a href="/product/omega" class="meganav-sub-item"><span class="name">Omega</span><span class="blurb">Cardiovascular &amp; cognitive.</span></a>
+            <a href="/product/vitamin-d-k" class="meganav-sub-item"><span class="name">Vitamin D-K</span><span class="blurb">Bone, immune, cardiovascular.</span></a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- meganav-wrapper -->
+  </header>
+
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="/" class="brand">LIFEFORCE</a>
+      <div class="drawer-top-right">
+        <a href="/cart" class="cart cart--empty" aria-label="Cart, 0 items">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8h14l-1.2 10.4a2 2 0 0 1-2 1.6H8.2a2 2 0 0 1-2-1.6L5 8z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+        </a>
+        <button class="drawer-close" id="drawer-close">Close</button>
+      </div>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile primary">
+      <a class="drawer-item" href="/membership">Membership</a>
+      <a class="drawer-item" href="/trt-with-lifeforce">TRT</a>
+      <a class="drawer-item" href="/hrt">HRT</a>
+      <a class="drawer-item" href="/weight-loss">Weight Loss</a>
+
+      <details class="drawer-expand">
+        <summary>
+          <span>Longevity</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </summary>
+        <div class="drawer-sub">
+          <a href="/what-we-test" class="sub-row"><span class="name">What We Test</span><span class="blurb">40+ biomarkers across hormones, cardio, metabolic, inflammation.</span></a>
+          <a href="/lifescore" class="sub-row"><span class="name">Lifescore</span><span class="blurb">Your composite metric. One number, trended over time.</span></a>
+          <a href="/peptides" class="sub-row"><span class="name">Peptides</span><span class="blurb">Sermorelin, BPC-157, and other healthspan protocols.</span></a>
+          <a href="/advanced-panels" class="sub-row"><span class="name">Advanced Panels</span><span class="blurb">Genetic, epigenetic, micronutrient, ApoB-E, beyond.</span></a>
+          <a href="/longevity" class="drawer-cta-link">See the longevity program →</a>
+        </div>
+      </details>
+
+      <details class="drawer-expand">
+        <summary>
+          <span>Prescriptions</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </summary>
+        <div class="drawer-sub">
+          <a href="/product/testosterone-injection" class="sub-row"><span class="name">Testosterone</span></a>
+          <a href="/product/estradiol" class="sub-row"><span class="name">Estradiol</span></a>
+          <a href="/product/anastrozole" class="sub-row"><span class="name">Anastrozole</span></a>
+          <a href="/product/sermorelin" class="sub-row"><span class="name">Sermorelin</span></a>
+          <a href="/product/semaglutide" class="sub-row"><span class="name">Semaglutide</span></a>
+          <a href="/product/tirzepatide" class="sub-row"><span class="name">Tirzepatide</span></a>
+          <a href="/product/bpc-157" class="sub-row"><span class="name">BPC-157</span></a>
+          <a href="/product/tadalafil" class="sub-row"><span class="name">Tadalafil</span></a>
+          <a href="/collections/pharmaceuticals" class="drawer-cta-link">See all treatments →</a>
+        </div>
+      </details>
+
+      <details class="drawer-expand">
+        <summary>
+          <span>Supplements</span>
+          <svg class="expand-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </summary>
+        <div class="drawer-sub">
+          <a href="/product/peak-nmn" class="sub-row"><span class="name">Peak NMN</span></a>
+          <a href="/product/dhea" class="sub-row"><span class="name">DHEA</span></a>
+          <a href="/product/methylation" class="sub-row"><span class="name">Peak Methylation</span></a>
+          <a href="/product/peak-healthspan" class="sub-row"><span class="name">Peak Healthspan</span></a>
+          <a href="/product/omega" class="sub-row"><span class="name">Omega</span></a>
+          <a href="/product/vitamin-d-k" class="sub-row"><span class="name">Vitamin D-K</span></a>
+          <a href="/collections/supplements" class="drawer-cta-link">See all supplements →</a>
+        </div>
+      </details>
+
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="/membership" class="drawer-cta">Become a Member</a>
+      <p class="drawer-signin"><a href="/login">Member sign-in →</a></p>
+      <div class="drawer-utility">
+        <a href="/about">About</a>
+        <span class="util-sep">·</span>
+        <a href="/clinicians-coaches">Clinicians</a>
+        <span class="util-sep">·</span>
+        <a href="/gift-cards">Gift cards</a>
+        <span class="util-sep">·</span>
+        <a href="/support">Support</a>
+      </div>
+      <p class="drawer-colophon">LIFEFORCE  ·  Built for the next forty years</p>
+    </div>
+  </aside>
+
+  <main class="demo">
+    <p class="demo-eyebrow">Added time. Added life.</p>
+    <h1 class="demo-h1">Live the next forty years better than the first.</h1>
+    <p class="demo-sub">Lifeforce is the longevity medicine program for people who want real diagnostics, real doctors, and treatments that actually move the needle. Hover the nav to see how this version handles the seven primary destinations.</p>
+    <a href="/membership" class="demo-cta">Begin with a blood test →</a>
+  </main>
+
+  <footer class="demo-foot">
+    <span>Lifeforce  ·  Nav strategy preview</span>
+    <span>v1  ·  Recommended</span>
+  </footer>
+
+  <script>
+    (function () {
+      const wrapper = document.getElementById('meganav-wrapper');
+      const scrim   = document.getElementById('meganav-scrim');
+      const navEl   = document.querySelector('.primary-nav');
+      const items   = document.querySelectorAll('.nav-item');
+      const panels  = document.querySelectorAll('.meganav');
+      let closeTimer = null;
+
+      function showPanel(key) {
+        clearTimeout(closeTimer);
+        panels.forEach(p => p.classList.toggle('active', p.dataset.key === key));
+        items.forEach(i => i.classList.toggle('active', i.dataset.key === key));
+        wrapper.classList.add('open');
+        scrim.classList.add('open');
+      }
+      function scheduleClose() {
+        closeTimer = setTimeout(() => {
+          wrapper.classList.remove('open');
+          scrim.classList.remove('open');
+          items.forEach(i => i.classList.remove('active'));
+        }, 220);
+      }
+
+      items.forEach(item => {
+        if (!item.classList.contains('has-meganav')) return;
+        item.addEventListener('mouseenter', () => showPanel(item.dataset.key));
+        item.addEventListener('focusin',   () => showPanel(item.dataset.key));
+      });
+      wrapper.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+      wrapper.addEventListener('mouseleave', scheduleClose);
+      navEl.addEventListener('mouseleave', scheduleClose);
+
+      // Close on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          wrapper.classList.remove('open');
+          scrim.classList.remove('open');
+          items.forEach(i => i.classList.remove('active'));
+        }
+      });
+      // Close on scrim click
+      scrim.addEventListener('click', () => {
+        wrapper.classList.remove('open');
+        scrim.classList.remove('open');
+        items.forEach(i => i.classList.remove('active'));
+      });
+
+      // -------- MOBILE DRAWER --------
+      const hamburger = document.getElementById('hamburger');
+      const drawer    = document.getElementById('mobile-drawer');
+      const drawerClose = document.getElementById('drawer-close');
+
+      function openDrawer() {
+        document.body.classList.add('drawer-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        hamburger.setAttribute('aria-expanded', 'true');
+      }
+      function closeDrawer() {
+        document.body.classList.remove('drawer-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        hamburger.setAttribute('aria-expanded', 'false');
+        // collapse any open details
+        drawer.querySelectorAll('details[open]').forEach(d => d.removeAttribute('open'));
+      }
+      hamburger.addEventListener('click', openDrawer);
+      drawerClose.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) closeDrawer();
+      });
+
+      // -------- STICKY-HEADER SHADOW on scroll --------
+      const onScroll = () => {
+        document.body.classList.toggle('scrolled', window.scrollY > 8);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
